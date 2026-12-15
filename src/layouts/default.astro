@@ -1,0 +1,70 @@
+---
+import Head from '../components/head.astro';
+---
+<html lang="de-AT" class="h-full">
+	<head>
+		<Head />
+	</head>
+
+	<body class="m-0 p-0 h-full w-full">
+		<slot />
+	</body>
+</html>
+
+<style is:global>
+	:root {
+		--background: light-dark(#f0f0f0, #0f0f0f);
+		--fade: 0.25s;
+		--ink: light-dark(#0f0f0f, #f0f0f0);
+
+		color-scheme: light dark;
+	}
+
+	/* registered so the tint can be animated */
+	@property --tint {
+		syntax: '<percentage>';
+		inherits: true;
+		initial-value: 0%;
+	}
+
+	body {
+		--base: color-mix(in oklab, var(--accent, #000) var(--tint), var(--background));
+
+		/* darkening grows with the tint, so the page starts out flat */
+		background: radial-gradient(circle, var(--base), color-mix(in oklab, var(--base), #000 calc(var(--tint) * 0.6)));
+		color: var(--ink);
+		font-family: var(--font-space-grotesk);
+	}
+
+	/* film grain: static svg noise blended into the background, behind the text */
+	body::before {
+		position: fixed;
+		z-index: -1;
+		inset: 0;
+		background: url('/grain.svg');
+		content: '';
+		mix-blend-mode: overlay;
+		opacity: 0.6;
+		pointer-events: none;
+	}
+
+	body.done {
+		--tint: 25%;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		body {
+			transition: --tint var(--fade);
+		}
+	}
+
+	/* neutral while spinning, like the page before its tint */
+	::selection {
+		background: color-mix(in oklab, light-dark(#000, #fff) 15%, var(--background));
+	}
+
+	/* a stronger tint than the page, toned towards the base so the text stays readable */
+	.done ::selection {
+		background: color-mix(in oklab, var(--accent) 50%, var(--background));
+	}
+</style>

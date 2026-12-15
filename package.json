@@ -1,0 +1,52 @@
+{
+	"name": "@thasmo/genausoned-website",
+	"type": "module",
+	"private": true,
+	"packageManager": "pnpm@12.29.0",
+	"engines": {
+		"node": ">=24.21",
+		"pnpm": ">=12"
+	},
+	"scripts": {
+		"dev": "astro dev",
+		"build": "astro build",
+		"preview": "astro preview",
+		"deploy": "void deploy --platform cloudflare",
+		"deploy:preview": "void deploy --platform cloudflare --preview $(printf %s \"$WORKERS_CI_BRANCH\" | tr A-Z a-z | tr -cs a-z0-9 - | cut -c1-39 | sed 's/-$//')",
+		"prepare": "concurrently --group --prefix-colors 'auto' 'pnpm:prepare:*'",
+		"prepare:hooks": "vp config --no-agent",
+		"prepare:astro": "astro sync",
+		"lint": "concurrently --group --prefix-colors 'auto' 'pnpm:lint:*'",
+		"lint:eslint": "eslint .",
+		"lint:astro": "astro check",
+		"lint:cspell": "cspell --no-progress --no-summary --no-must-find-files .",
+		"lint:knip": "knip --no-progress",
+		"fix": "concurrently --group --prefix-colors 'auto' 'pnpm:fix:*'",
+		"fix:eslint": "eslint --fix .",
+		"fix:knip": "knip --fix --no-progress"
+	},
+	"dependencies": {
+		"@astrojs/cloudflare": "^14.4.10",
+		"@astrojs/sitemap": "^3.2.1",
+		"astro": "^7.4.14"
+	},
+	"devDependencies": {
+		"@astrojs/check": "^0.9.12",
+		"@commitlint/cli": "^21.0.0",
+		"@somehow-digital/commitlint-config": "^1.0.0",
+		"@somehow-digital/cspell-dictionary": "^2.0.0",
+		"@somehow-digital/eslint-config": "^6.0.0",
+		"@somehow-digital/typescript-config": "^3.0.0",
+		"@somehow-digital/unocss-preset": "^2.0.0",
+		"@types/node": "^26.0.0",
+		"@unocss/astro": "^66.6.5",
+		"concurrently": "^10.0.0",
+		"cspell": "^10.0.0",
+		"eslint": "^10.0.0",
+		"knip": "^6.0.0",
+		"typescript": "^6.0.0",
+		"unocss": "^66.0.0",
+		"vite-plus": "1.10.0",
+		"void": "^1.13.1"
+	}
+}

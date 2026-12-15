@@ -1,0 +1,11 @@
+/.astro/
+/.void/
+/.void-wrangler.jsonc
+/.vite-hooks/_/
+/.wrangler/
+/node_modules/
+/dist/
+.env
+.dev.vars*
+*.tsbuildinfo
+src/middleware.ts

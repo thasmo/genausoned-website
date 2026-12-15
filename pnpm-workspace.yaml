@@ -1,0 +1,25 @@
+blockExoticSubdeps: true
+minimumReleaseAgeExcludePrune: true
+trustPolicy: no-downgrade
+trustPolicyIgnoreAfter: 10080
+
+trustPolicyExclude:
+  - tsrs@7.1.0-beta.tsrs2
+
+registries:
+  https://registry.vlt.io/upstream/npm/:
+    scopes: ['@']
+
+enablePrePostScripts: false
+shellEmulator: true
+verifyDepsBeforeRun: install
+optimisticRepeatInstall: true
+
+overrides:
+  vite@*: npm:@voidzero-dev/vite-plus-core@8.4.2000
+
+allowBuilds:
+  better-sqlite3: true
+  esbuild: true
+  sharp: true
+  workerd: true
