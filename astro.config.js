@@ -13,8 +13,16 @@ export default defineConfig({
 		{
 			cssVariable: '--font-space-grotesk',
 			name: 'Space Grotesk',
-			provider: fontProviders.fontsource(),
-			weights: [700],
+			options: {
+				variants: [
+					{
+						src: ['@fontsource/space-grotesk/files/space-grotesk-latin-700-normal.woff2'],
+						style: 'normal',
+						weight: 700,
+					},
+				],
+			},
+			provider: fontProviders.local(),
 		},
 	],
 	integrations: [
