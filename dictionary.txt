@@ -10,3 +10,4 @@ unocss
 viteplus
 voidzero
 workerd
+tinypool
